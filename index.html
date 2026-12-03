@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid ID Print Organizer</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
+<style id="pagecss"></style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <header class="brand">
+    <img class="logo" src="logo.svg" alt="Valid ID Print Organizer logo" width="46" height="46">
+    <div><h1>Valid ID Print Organizer</h1>
+    <p class="sub">True-size ID copies, ready to print and laminate. Private: nothing leaves your browser.</p></div>
+  </header>
+
+  <section class="step">
+    <h2><span class="num">1</span>Your ID images</h2>
+    <div class="idbox">
+      <div class="idhead"><b>Front</b>
+        <span class="btns"><button type="button" data-rot="front" title="Rotate 90°">⟳ Rotate</button><button type="button" data-reset="front">Reset</button></span></div>
+      <input type="file" id="fileFront" accept="image/*">
+      <div class="sl"><label>Zoom</label><input type="range" id="zoomFront" min="50" max="200" value="100"></div>
+      <div class="sl"><label>Left / right</label><input type="range" id="xFront" min="-50" max="50" value="0"></div>
+      <div class="sl"><label>Up / down</label><input type="range" id="yFront" min="-50" max="50" value="0"></div>
+    </div>
+    <div class="idbox">
+      <div class="idhead"><b>Back</b>
+        <span class="btns"><button type="button" data-rot="back" title="Rotate 90°">⟳ Rotate</button><button type="button" data-reset="back">Reset</button></span></div>
+      <input type="file" id="fileBack" accept="image/*">
+      <div class="sl"><label>Zoom</label><input type="range" id="zoomBack" min="50" max="200" value="100"></div>
+      <div class="sl"><label>Left / right</label><input type="range" id="xBack" min="-50" max="50" value="0"></div>
+      <div class="sl"><label>Up / down</label><input type="range" id="yBack" min="-50" max="50" value="0"></div>
+    </div>
+    <div class="chk"><input type="checkbox" id="oneSided"><span>My ID has no back side</span></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>Card size</h2>
+    <select id="cardSize">
+      <option value="85.6,53.98" selected>Standard ID card (CR80) 85.6 × 54 mm</option>
+      <option value="90,60">Slightly larger, 90 × 60 mm</option>
+      <option value="custom">Custom…</option>
+    </select>
+    <p class="hint">CR80 fits PhilSys, UMID, driver's license, PRC and most plastic IDs.</p>
+    <div class="row" id="customRow" style="display:none">
+      <div><label>Width (mm)</label><input type="number" id="cw" value="85.6" step="0.1"></div>
+      <div><label>Height (mm)</label><input type="number" id="ch" value="54" step="0.1"></div>
+    </div>
+    <div class="chk"><input type="checkbox" id="landscape" checked><span>Card is landscape</span></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>Paper &amp; layout</h2>
+    <label>Paper size</label>
+    <select id="paper">
+      <option value="210,297">A4 (210 × 297 mm)</option>
+      <option value="215.9,279.4">Letter / Short bond (8.5 × 11 in)</option>
+      <option value="215.9,330.2" selected>Long bond (8.5 × 13 in)</option>
+    </select>
+    <div class="row">
+      <div><label>Sets (front + back)</label><input type="number" id="sets" min="1" max="12" value="1"></div>
+      <div><label>Gap (mm)</label><input type="number" id="gap" min="4" max="150" value="8"></div>
+    </div>
+    <div class="row">
+      <div><label>Arrangement</label>
+        <select id="arrange"><option value="side">Side by side</option><option value="stack">Front above back</option></select></div>
+      <div><label>Position</label>
+        <select id="pos"><option value="tl">Top-left</option><option value="tc" selected>Top-center</option><option value="c">Center</option></select></div>
+    </div>
+    <div class="chk" id="spreadRow" style="display:none"><input type="checkbox" id="spread" checked><span>Spread cards evenly down the page</span></div>
+    <div class="chk"><input type="checkbox" id="cut" checked><span>Show cut guides</span></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">4</span>Clarity</h2>
+    <div class="sl"><label>Contrast <em id="cv">100</em>%</label><input type="range" id="contrast" min="80" max="160" value="100"></div>
+    <div class="sl"><label>Brightness <em id="bv">100</em>%</label><input type="range" id="bright" min="70" max="140" value="100"></div>
+    <div class="chk"><input type="checkbox" id="gray"><span>Black &amp; white print</span></div>
+  </section>
+
+  <div class="warn" id="warn"></div>
+  <button class="primary" id="printBtn">🖨&nbsp; Print</button>
+
+  <details class="tipsbox">
+    <summary>Before you print &amp; laminate</summary>
+    <ul class="tips">
+      <li>Scan at 300 DPI or higher, or photograph flat in bright light with no glare. All four corners should be visible.</li>
+      <li>In the print dialog choose <b>Scale: 100% / Actual size</b> and turn off "Fit to page".</li>
+      <li>Use plain white paper. Laminate the sheet, then cut leaving 2–3 mm of sealed plastic around each card so it doesn't peel.</li>
+      <li>For a "photocopy of ID" submission, you can write the purpose and date near the edge, never over the ID details.</li>
+    </ul>
+  </details>
+  <p class="note">A printed or laminated copy is a photocopy, not the ID itself. Agencies and banks often require the original card, so check what the receiver accepts. Only use this for your own ID.</p>
+</aside>
+
+<main>
+  <div class="pv">
+  <div class="pvbar no-print"><span>Live preview</span><span class="pill">Actual size when printed</span></div>
+  <div id="stage"><div class="sheet" id="sheet"><div class="grid" id="grid"></div></div></div>
+  </div>
+</main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
