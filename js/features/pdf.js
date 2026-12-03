@@ -79,7 +79,7 @@ async function exportPDF() {
   a.download = 'id-print-sheet.pdf';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  toast(canFilter || (filterString() === 'contrast(100%) brightness(100%)') ? '✓ PDF' : t('pdf_nofilter'), 6000);
+  toast(canFilter || (filterString() === 'contrast(100%) brightness(100%)') ? 'PDF saved' : t('pdf_nofilter'), 6000);
 }
 
 /* One page, one full-page JPEG. Units are PDF points. */

@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#18233a">
 <title>Valid ID Print Organizer</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="apple-touch-icon" href="assets/logo.svg">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sheet.css">
+<link rel="stylesheet" href="css/responsive.css">
 <style id="pagecss"></style>
 </head>
 <body>
@@ -16,6 +20,7 @@
   <header class="brand">
     <img class="logo" src="assets/logo.svg" alt="Valid ID Print Organizer logo" width="46" height="46">
     <div><h1>Valid ID Print Organizer</h1>
+    <p class="tag" data-i18n="tag"></p>
     <p class="sub" data-i18n="sub"></p></div>
     <select id="lang" class="langsel" aria-label="Language">
       <option value="en">EN</option>
@@ -24,7 +29,7 @@
   </header>
 
   <section class="step">
-    <h2><span class="num">1</span><span data-i18n="s1"></span></h2>
+    <h2><span class="num">01</span><span data-i18n="s1"></span><span class="start" data-i18n="startHere"></span></h2>
 
     <div class="idbox">
       <div class="idhead"><b data-i18n="front"></b>
@@ -34,9 +39,9 @@
           <button type="button" data-reset="front" data-i18n="reset"></button>
         </span></div>
       <input type="file" id="fileFront" accept="image/*">
-      <div class="sl"><label data-i18n="zoom"></label><input type="range" id="zoomFront" min="50" max="200" value="100"></div>
-      <div class="sl"><label data-i18n="lr"></label><input type="range" id="xFront" min="-50" max="50" value="0"></div>
-      <div class="sl"><label data-i18n="ud"></label><input type="range" id="yFront" min="-50" max="50" value="0"></div>
+      <div class="sl"><label data-i18n="zoom"></label><input type="range" id="zoomFront" min="50" max="200" value="100" step="0.5"></div>
+      <div class="sl"><label data-i18n="lr"></label><input type="range" id="xFront" min="-50" max="50" value="0" step="0.1"></div>
+      <div class="sl"><label data-i18n="ud"></label><input type="range" id="yFront" min="-50" max="50" value="0" step="0.1"></div>
     </div>
 
     <div class="idbox" id="backBox">
@@ -47,9 +52,9 @@
           <button type="button" data-reset="back" data-i18n="reset"></button>
         </span></div>
       <input type="file" id="fileBack" accept="image/*">
-      <div class="sl"><label data-i18n="zoom"></label><input type="range" id="zoomBack" min="50" max="200" value="100"></div>
-      <div class="sl"><label data-i18n="lr"></label><input type="range" id="xBack" min="-50" max="50" value="0"></div>
-      <div class="sl"><label data-i18n="ud"></label><input type="range" id="yBack" min="-50" max="50" value="0"></div>
+      <div class="sl"><label data-i18n="zoom"></label><input type="range" id="zoomBack" min="50" max="200" value="100" step="0.5"></div>
+      <div class="sl"><label data-i18n="lr"></label><input type="range" id="xBack" min="-50" max="50" value="0" step="0.1"></div>
+      <div class="sl"><label data-i18n="ud"></label><input type="range" id="yBack" min="-50" max="50" value="0" step="0.1"></div>
     </div>
 
     <div class="chk"><input type="checkbox" id="oneSided"><span data-i18n="oneSided"></span></div>
@@ -57,7 +62,7 @@
   </section>
 
   <section class="step">
-    <h2><span class="num">2</span><span data-i18n="s2"></span></h2>
+    <h2><span class="num">02</span><span data-i18n="s2"></span></h2>
     <select id="cardSize">
       <option value="85.6,53.98" data-land="1" data-i18n="sz_cr80" selected></option>
       <option value="90,60" data-land="1" data-i18n="sz_90"></option>
@@ -76,7 +81,7 @@
   </section>
 
   <section class="step">
-    <h2><span class="num">3</span><span data-i18n="s3"></span></h2>
+    <h2><span class="num">03</span><span data-i18n="s3"></span></h2>
     <label data-i18n="paperSize"></label>
     <select id="paper">
       <option value="210,297" data-i18n="paperA4"></option>
@@ -98,14 +103,14 @@
   </section>
 
   <section class="step">
-    <h2><span class="num">4</span><span data-i18n="s4"></span></h2>
+    <h2><span class="num">04</span><span data-i18n="s4"></span></h2>
     <div class="sl"><label><span data-i18n="contrast"></span> <em id="cv">100</em>%</label><input type="range" id="contrast" min="80" max="160" value="100"></div>
     <div class="sl"><label><span data-i18n="bright"></span> <em id="bv">100</em>%</label><input type="range" id="bright" min="70" max="140" value="100"></div>
     <div class="chk"><input type="checkbox" id="gray"><span data-i18n="gray"></span></div>
   </section>
 
   <section class="step">
-    <h2><span class="num">5</span><span data-i18n="s5"></span></h2>
+    <h2><span class="num">05</span><span data-i18n="s5"></span></h2>
     <label data-i18n="wmText"></label>
     <input type="text" id="wmText" maxlength="60" data-i18n-ph="wmPh">
     <div class="chk"><input type="checkbox" id="wmDate"><span data-i18n="wmDate"></span></div>
@@ -119,7 +124,7 @@
   </section>
 
   <section class="step">
-    <h2><span class="num">6</span><span data-i18n="s6"></span></h2>
+    <h2><span class="num">06</span><span data-i18n="s6"></span></h2>
     <div class="chk"><input type="checkbox" id="calib"><span data-i18n="calib"></span></div>
     <p class="hint" data-i18n="calibHint"></p>
   </section>
@@ -146,23 +151,49 @@
 
 <main>
   <div class="pv">
-    <div class="pvbar no-print"><span data-i18n="pvLive"></span><span class="pill" data-i18n="pvActual"></span></div>
+    <div class="pvbar no-print">
+      <span data-i18n="pvLive"></span><span class="pill" data-i18n="pvActual"></span>
+      <span class="zoomctl">
+        <button type="button" id="zOut" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="zFit" data-i18n="fit"></button>
+        <button type="button" id="zIn" aria-label="Zoom in">+</button>
+        <span class="zlabel" id="zLabel">100%</span>
+      </span>
+    </div>
+    <div class="selbar no-print" id="selbar" hidden>
+      <b id="selName"></b>
+      <button type="button" id="sbReplace" data-i18n="replace"></button>
+      <button type="button" id="sbRotate" data-i18n="rotate"></button>
+      <button type="button" id="sbEdit" data-i18n="edit"></button>
+      <button type="button" id="sbReset" data-i18n="reset"></button>
+      <span class="selhint" data-i18n="selHint"></span>
+    </div>
+    <div class="coord no-print" id="coord" aria-hidden="true"></div>
     <div id="stage">
-      <div class="sheet" id="sheet">
+      <div class="frame" id="frame">
+        <div class="ruler ruler-x no-print" id="rulerX"></div>
+        <div class="ruler ruler-y no-print" id="rulerY"></div>
+        <div class="sheet" id="sheet">
         <div class="grid" id="grid"></div>
         <div id="calibSheet" style="display:none"></div>
         <div class="wmline" id="wmline"></div>
+        </div>
       </div>
     </div>
   </div>
 </main>
 </div>
 
+<div class="drop no-print" id="dropOverlay" hidden>
+  <div class="dz" data-side="front"><span data-i18n="dropFront"></span></div>
+  <div class="dz" data-side="back"><span data-i18n="dropBack"></span></div>
+</div>
+
 <nav class="mobnav no-print" aria-label="Views">
-  <button type="button" class="mn on" id="mnSettings" data-view="settings"><span class="ic">⚙</span><span data-i18n="mob_settings"></span></button>
-  <button type="button" class="mn" id="mnPreview" data-view="preview"><span class="ic">👁</span><span data-i18n="mob_preview"></span></button>
-  <button type="button" class="mn" id="mnPrint"><span class="ic">🖨</span><span data-i18n="mob_print"></span></button>
-  <button type="button" class="mn" id="mnPdf"><span class="ic">⬇</span><span data-i18n="mob_pdf"></span></button>
+  <button type="button" class="mn on" id="mnSettings" data-view="settings"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span data-i18n="mob_settings"></span></button>
+  <button type="button" class="mn" id="mnPreview" data-view="preview"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span><span data-i18n="mob_preview"></span></button>
+  <button type="button" class="mn" id="mnPrint"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/></svg></span><span data-i18n="mob_print"></span></button>
+  <button type="button" class="mn" id="mnPdf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></span><span data-i18n="mob_pdf"></span></button>
 </nav>
 
 <dialog id="editor">
@@ -191,10 +222,11 @@
   </div>
 </dialog>
 
-<script src="js/i18n.js"></script>
-<script src="js/pdf.js"></script>
-<script src="js/editor.js"></script>
-<script src="js/sample.js"></script>
-<script src="js/app.js"></script>
+<script src="js/core/i18n.js"></script>
+<script src="js/features/pdf.js"></script>
+<script src="js/features/editor.js"></script>
+<script src="js/features/sample.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/features/interact.js"></script>
 </body>
 </html>

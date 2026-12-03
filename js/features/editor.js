@@ -213,11 +213,11 @@ function draw() {
     x.beginPath(); x.rect(0, 0, cw, ch);
     x.moveTo(p[0].x, p[0].y); for (let i = 3; i >= 0; i--) x.lineTo(p[i].x, p[i].y); x.closePath();
     x.fill('evenodd');
-    x.strokeStyle = '#22c55e'; x.lineWidth = 2;
+    x.strokeStyle = '#f4c542'; x.lineWidth = 2;
     x.beginPath(); p.forEach((q, i) => i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y)); x.closePath(); x.stroke();
     p.forEach(q => {
       x.beginPath(); x.arc(q.x, q.y, COARSE() ? 14 : 10, 0, 7); x.fillStyle = '#fff'; x.fill();
-      x.lineWidth = 3; x.strokeStyle = '#22c55e'; x.stroke();
+      x.lineWidth = 3; x.strokeStyle = '#f4c542'; x.stroke();
     });
   } else {
     x.fillStyle = 'rgba(0,0,0,.78)';
@@ -283,7 +283,7 @@ function wireEditor() {
   $('edResetPts').onclick = () => { Ed.pts = defaultPts(Ed.img); Ed.dirty = true; Ed.resetToOriginal = false; setMsg(''); draw(); };
   $('edOrig').onclick = () => {
     Ed.base = canvasFromImage(Ed.img); Ed.red = []; Ed.pts = defaultPts(Ed.img);
-    Ed.dirty = false; Ed.resetToOriginal = true; setMsg('✓'); draw();
+    Ed.dirty = false; Ed.resetToOriginal = true; setMsg('OK'); draw();
   };
   $('edUndo').onclick = () => { Ed.red.pop(); draw(); };
   $('edClear').onclick = () => { Ed.red = []; draw(); };

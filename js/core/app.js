@@ -5,6 +5,8 @@ const SETTINGS_KEY = 'validIdOrganizer.v1';
 
 function newSide() { return { src:null, nat:null, rot:0, orig:null, base:null, pts:null, redact:[] }; }
 const S = { front: newSide(), back: newSide() };
+let previewZoom = 1;
+const Sel = { side: null };
 const cap = side => side === 'front' ? 'Front' : 'Back';
 
 /* ---------------- images ---------------- */
@@ -17,20 +19,25 @@ function canvasFromImage(img, maxD = MAX_PX) {
 }
 
 function loadFromURL(side, url) {
+  const fx = true;
   const img = new Image();
   img.onload = () => {
     const st = S[side];
     st.orig = img; st.pts = null; st.redact = []; st.rot = 0;
     st.base = canvasFromImage(img);
     resetAdjust(side);
-    rebuildOut(side);
+    rebuildOut(side, fx);
   };
   img.src = url;
 }
-function loadFile(side, file) { if (file) loadFromURL(side, URL.createObjectURL(file)); }
+function loadFile(side, file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { toast(t('onlyImages')); return; }
+  loadFromURL(side, URL.createObjectURL(file));
+}
 
 /* Compose base image + redaction boxes into the image used for preview/print. */
-function rebuildOut(side) {
+function rebuildOut(side, fx) {
   const st = S[side];
   if (!st.base) return;
   const c = document.createElement('canvas');
@@ -44,6 +51,10 @@ function rebuildOut(side) {
     st.src = URL.createObjectURL(b);
     st.nat = { w: c.width, h: c.height };
     document.querySelector(`[data-edit="${side}"]`).disabled = false;
+    if (fx) {
+      st.fresh = true; Sel.side = side;
+      setTimeout(() => { st.fresh = false; document.querySelectorAll('.stampfx').forEach(e => e.remove()); }, 1100);
+    }
     render();
   }, 'image/jpeg', 0.95);
 }
@@ -88,15 +99,29 @@ const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','
 function wmFontMm(text, w, h) { return Math.max(2, Math.min(h * 0.11, (w * 0.92) / (Math.max(1, text.length) * 0.58))); }
 
 /* ---------------- rendering ---------------- */
+const STAMP = '<div class="stampfx"><svg viewBox="0 0 64 64"><g transform="rotate(12 32 32)"><circle cx="32" cy="32" r="26" fill="none" stroke="#c8102e" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="none" stroke="#c8102e" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M20 33l8 8 16-17" fill="none" stroke="#c8102e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>';
+
+/* Move/zoom the images without rebuilding the DOM (used while dragging). */
+function updateTransforms() {
+  const [w, h] = cardDims();
+  document.querySelectorAll('#grid img[data-img]').forEach(img => {
+    const p = placement(img.dataset.img, w, h);
+    img.style.width = p.dw + 'mm'; img.style.height = p.dh + 'mm';
+    img.style.transform = `translate(-50%,-50%) translate(${p.tx}mm,${p.ty}mm) rotate(${p.rot}deg)`;
+  });
+}
+
 function cardHTML(side, w, h, note, across) {
   const st = S[side];
   let inner = `<div class="ph">${t(side === 'front' ? 'ph_front' : 'ph_back')}</div>`;
   if (st.src) {
     const p = placement(side, w, h);
-    inner = `<img alt="" src="${st.src}" style="width:${p.dw}mm;height:${p.dh}mm;filter:${filterString()};transform:translate(-50%,-50%) translate(${p.tx}mm,${p.ty}mm) rotate(${p.rot}deg)">`;
+    inner = `<img alt="" data-img="${side}" src="${st.src}" style="width:${p.dw}mm;height:${p.dh}mm;filter:${filterString()};transform:translate(-50%,-50%) translate(${p.tx}mm,${p.ty}mm) rotate(${p.rot}deg)">`;
   }
+  if (st.fresh) inner += STAMP;
   if (across && note) inner += `<div class="wm" style="font-size:${wmFontMm(note, w, h)}mm">${esc(note)}</div>`;
-  return `<div class="card ${$('cut').checked ? 'cut' : ''}" data-side="${side}" style="width:${w}mm;height:${h}mm">${inner}</div>`;
+  const cls = ['card', $('cut').checked ? 'cut' : '', st.src ? 'has' : '', Sel.side === side ? 'sel' : ''].join(' ');
+  return `<div class="${cls}" data-side="${side}" style="width:${w}mm;height:${h}mm">${inner}</div>`;
 }
 
 function render() {
@@ -109,6 +134,7 @@ function render() {
   $('cv').textContent = $('contrast').value; $('bv').textContent = $('bright').value;
 
   sheet.style.width = pw + 'mm'; sheet.style.height = ph + 'mm';
+  buildRulers(pw, ph);
   $('pagecss').textContent = `@page { size:${pw}mm ${ph}mm; margin:0; }`;
 
   const calib = $('calib').checked;
@@ -178,7 +204,17 @@ function render() {
   const wb = $('warn');
   wb.style.display = warns.length ? 'block' : 'none';
   wb.innerHTML = warns.join('<br>');
+  updateChrome();
   fitPreview();
+}
+
+function buildRulers(pw, ph) {
+  const rx = $('rulerX'), ry = $('rulerY');
+  rx.style.width = pw + 'mm'; ry.style.height = ph + 'mm';
+  let x = '', y = '';
+  for (let i = 1; i <= Math.floor(pw / 10); i++) x += `<i style="left:${i * 10}mm">${i}</i>`;
+  for (let i = 1; i <= Math.floor(ph / 10); i++) y += `<i style="top:${i * 10}mm">${i}</i>`;
+  rx.innerHTML = x; ry.innerHTML = y;
 }
 
 function renderCalibration(pw, ph) {
@@ -209,7 +245,7 @@ function renderCalibration(pw, ph) {
 }
 
 function fitPreview() {
-  const stage = $('stage'), sheet = $('sheet');
+  const stage = $('stage'), sheet = $('frame');
   if (!sheet.offsetWidth) return;                            // panel hidden on phones; refit when shown
   stage.style.transform = 'none';
   const main = document.querySelector('main'), cs = getComputedStyle(main);
@@ -217,10 +253,11 @@ function fitPreview() {
   const w = main.clientWidth || window.innerWidth;           // main is hidden on phones while editing settings
   const avail = Math.max(200, w - pad);
   const sw = sheet.offsetWidth, sh = sheet.offsetHeight;
-  const scale = Math.min(1, avail / sw);
+  const scale = Math.min(1, avail / sw) * previewZoom;
   stage.style.transform = `scale(${scale})`;
-  stage.style.width = sw + 'px';
+  stage.style.width = sw * scale + 'px';
   stage.style.height = sh * scale + 'px';
+  const zl = $('zLabel'); if (zl) zl.textContent = Math.round(previewZoom * 100) + '%';
 }
 
 /* ---------------- saved settings (never stores images) ---------------- */
@@ -291,3 +328,16 @@ loadSettings();
 LANG = $('lang').value || 'en';
 applyLang();
 render();
+
+/* Little bits of UI that depend on state: the selection bar and the step-1 tick. */
+function updateChrome() {
+  const bar = $('selbar'), s = Sel.side;
+  if (s && !S[s].src) Sel.side = null;
+  bar.hidden = !Sel.side;
+  if (Sel.side) {
+    $('selName').textContent = t(Sel.side);
+    $('sbEdit').disabled = !S[Sel.side].orig;
+  }
+  const two = !$('oneSided').checked;
+  document.querySelector('.step').classList.toggle('done', !!S.front.src && (!two || !!S.back.src));
+}

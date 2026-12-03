@@ -1,0 +1,91 @@
+/* sheet.css
+   The preview side: toolbar, mat, rulers, the sheet and its cards, stamp animation, print rules. */
+
+.pvbar { flex-wrap:wrap; justify-content:center; }
+.zoomctl { display:inline-flex; align-items:center; gap:4px; margin-left:6px; }
+.zoomctl button { min-width:30px; padding:4px 8px; font:600 13px var(--f-mono); }
+.zlabel { min-width:44px; text-align:right; letter-spacing:.04em; }
+
+.selbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; max-width:100%;
+  padding:7px 10px; background:var(--paper); border:1.5px solid var(--ink); border-radius:3px; box-shadow:3px 3px 0 rgba(0,0,0,.28); }
+.selbar b { font:700 15px var(--f-head); margin-right:4px; padding-left:2px; border-left:4px solid var(--sun); padding:0 8px; }
+.selbar button { padding:4px 10px; font-size:12.5px; }
+.selhint { flex-basis:100%; text-align:center; font:600 17px/1.1 var(--f-hand); color:var(--red); }
+.coord { min-height:16px; font:500 11.5px/1 var(--f-mono); letter-spacing:.06em; color:rgba(255,255,255,.8); white-space:pre; }
+
+/* cursor tick on the rulers */
+.ruler-x::after { content:""; position:absolute; top:0; bottom:0; left:var(--mx, -9999mm); width:.4mm; background:var(--sun); }
+.ruler-y::after { content:""; position:absolute; left:0; right:0; top:var(--my, -9999mm); height:.4mm; background:var(--sun); }
+
+/* cards you can handle */
+.card.has { cursor:grab; touch-action:none; }
+.grid.dragging .card.has { cursor:grabbing; }
+.card:not(.has) { cursor:pointer; }
+.card:not(.has):hover .ph { background:#fff3c9; outline-color:var(--red); }
+.card.sel::after { content:""; position:absolute; inset:0; border:.9mm solid var(--sun); pointer-events:none; box-shadow:inset 0 0 0 .3mm rgba(24,35,58,.5); }
+.card img { user-select:none; -webkit-user-drag:none; }
+
+/* the rubber stamp that lands when an image arrives */
+.stampfx { position:absolute; left:50%; top:50%; width:46%; max-width:30mm; aspect-ratio:1; pointer-events:none; opacity:0;
+  transform:translate(-50%,-50%) scale(2.4) rotate(-14deg); animation:stampIn .95s cubic-bezier(.2,.8,.3,1) forwards; }
+.stampfx svg { width:100%; height:100%; display:block; }
+@keyframes stampIn {
+  0%   { opacity:0;   transform:translate(-50%,-50%) scale(2.4) rotate(-14deg); }
+  32%  { opacity:.95; transform:translate(-50%,-50%) scale(.9)  rotate(-6deg); }
+  44%  { opacity:.95; transform:translate(-50%,-50%) scale(1.05) rotate(-6deg); }
+  60%  { opacity:.9;  transform:translate(-50%,-50%) scale(1)   rotate(-6deg); }
+  100% { opacity:0;   transform:translate(-50%,-50%) scale(1)   rotate(-6deg); }
+}
+
+/* ---------- the sheet on the mat ---------- */
+#stage { transform-origin:top left; }
+.frame { width:max-content; display:grid; grid-template-columns:7mm auto; grid-template-rows:7mm auto; }
+.ruler { position:relative; font:500 2.3mm/1 var(--f-mono); color:rgba(255,255,255,.85); user-select:none; }
+.ruler i { position:absolute; font-style:normal; }
+.ruler-x { grid-column:2; grid-row:1; height:7mm;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 .25mm, transparent .25mm 10mm) left bottom/100% 3.6mm no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.7) 0 .2mm, transparent .2mm 5mm) left bottom/100% 2.5mm no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 .15mm, transparent .15mm 1mm) left bottom/100% 1.3mm no-repeat; }
+.ruler-x i { top:.9mm; transform:translateX(.7mm); }
+.ruler-y { grid-column:1; grid-row:2; width:7mm;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.85) 0 .25mm, transparent .25mm 10mm) right top/3.6mm 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(255,255,255,.7) 0 .2mm, transparent .2mm 5mm) right top/2.5mm 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 .15mm, transparent .15mm 1mm) right top/1.3mm 100% no-repeat; }
+.ruler-y i { left:0; width:4.4mm; text-align:right; transform:translateY(.6mm); }
+
+.sheet { grid-column:2; grid-row:2; position:relative; overflow:hidden; background:#fff; color:#000; box-shadow:0 1px 0 rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.35); }
+.grid { position:absolute; display:flex; flex-wrap:wrap; align-content:flex-start; }
+.card { position:relative; flex:none; overflow:hidden; background:#fff; }
+.card.cut { outline:0.25mm dashed #8a8fa0; }
+.card .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:2mm;
+  font:600 5.2mm/1.05 var(--f-hand); color:#9a927c; background:#fbf8ef; outline:0.3mm dashed #c9bf9f; outline-offset:-1.2mm; }
+.card img { position:absolute; left:50%; top:50%; max-width:none; transform-origin:center; }
+.card .wm { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-18deg); white-space:nowrap; pointer-events:none;
+  font:700 4mm var(--f-body); color:rgba(200,30,30,.38); }
+.wmline { position:absolute; left:0; right:0; bottom:4mm; text-align:center; font:3.2mm var(--f-body); color:#444; }
+
+#calibSheet { position:absolute; inset:0; }
+#calibSheet .cl { position:absolute; background:#000; }
+#calibSheet .cl.box { background:none; border:0.3mm solid #000; box-sizing:border-box; }
+#calibSheet .ct { position:absolute; font-family:var(--f-body); color:#000; line-height:1.4; white-space:nowrap; }
+#calibSheet .ct[style*="width"] { white-space:normal; }
+
+/* ---------- print ---------- */
+@media print {
+  body { background:#fff; padding:0 !important; }
+  aside, .no-print, dialog, .toast, .mobnav { display:none !important; }
+  .app { display:block; }
+  main { display:block !important; padding:0; background:none; overflow:visible; }
+  main::before { display:none; }
+  .pv { display:block; }
+  #stage { transform:none !important; width:auto !important; height:auto !important; }
+  .frame { display:block; }
+  .ruler { display:none; }
+  .sheet { box-shadow:none; }
+  .card .ph { display:none; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+
+@media print { .card.sel::after, .stampfx { display:none !important; } }

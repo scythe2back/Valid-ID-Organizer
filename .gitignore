@@ -1,0 +1,13 @@
+# editor / tooling
+.claude/
+.vscode/
+*.log
+
+# OS junk
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# scratch files
+_t.html
+*.tmp
