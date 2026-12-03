@@ -2,110 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
 <title>Valid ID Print Organizer</title>
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="apple-touch-icon" href="logo.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/styles.css">
 <style id="pagecss"></style>
 </head>
 <body>
 <div class="app">
 <aside>
   <header class="brand">
-    <img class="logo" src="logo.svg" alt="Valid ID Print Organizer logo" width="46" height="46">
+    <img class="logo" src="assets/logo.svg" alt="Valid ID Print Organizer logo" width="46" height="46">
     <div><h1>Valid ID Print Organizer</h1>
-    <p class="sub">True-size ID copies, ready to print and laminate. Private: nothing leaves your browser.</p></div>
+    <p class="sub" data-i18n="sub"></p></div>
+    <select id="lang" class="langsel" aria-label="Language">
+      <option value="en">EN</option>
+      <option value="fil">FIL</option>
+    </select>
   </header>
 
   <section class="step">
-    <h2><span class="num">1</span>Your ID images</h2>
+    <h2><span class="num">1</span><span data-i18n="s1"></span></h2>
+
     <div class="idbox">
-      <div class="idhead"><b>Front</b>
-        <span class="btns"><button type="button" data-rot="front" title="Rotate 90°">⟳ Rotate</button><button type="button" data-reset="front">Reset</button></span></div>
+      <div class="idhead"><b data-i18n="front"></b>
+        <span class="btns">
+          <button type="button" data-edit="front" data-i18n="edit" data-i18n-title="edit_title" disabled></button>
+          <button type="button" data-rot="front" data-i18n="rotate"></button>
+          <button type="button" data-reset="front" data-i18n="reset"></button>
+        </span></div>
       <input type="file" id="fileFront" accept="image/*">
-      <div class="sl"><label>Zoom</label><input type="range" id="zoomFront" min="50" max="200" value="100"></div>
-      <div class="sl"><label>Left / right</label><input type="range" id="xFront" min="-50" max="50" value="0"></div>
-      <div class="sl"><label>Up / down</label><input type="range" id="yFront" min="-50" max="50" value="0"></div>
+      <div class="sl"><label data-i18n="zoom"></label><input type="range" id="zoomFront" min="50" max="200" value="100"></div>
+      <div class="sl"><label data-i18n="lr"></label><input type="range" id="xFront" min="-50" max="50" value="0"></div>
+      <div class="sl"><label data-i18n="ud"></label><input type="range" id="yFront" min="-50" max="50" value="0"></div>
     </div>
-    <div class="idbox">
-      <div class="idhead"><b>Back</b>
-        <span class="btns"><button type="button" data-rot="back" title="Rotate 90°">⟳ Rotate</button><button type="button" data-reset="back">Reset</button></span></div>
+
+    <div class="idbox" id="backBox">
+      <div class="idhead"><b data-i18n="back"></b>
+        <span class="btns">
+          <button type="button" data-edit="back" data-i18n="edit" data-i18n-title="edit_title" disabled></button>
+          <button type="button" data-rot="back" data-i18n="rotate"></button>
+          <button type="button" data-reset="back" data-i18n="reset"></button>
+        </span></div>
       <input type="file" id="fileBack" accept="image/*">
-      <div class="sl"><label>Zoom</label><input type="range" id="zoomBack" min="50" max="200" value="100"></div>
-      <div class="sl"><label>Left / right</label><input type="range" id="xBack" min="-50" max="50" value="0"></div>
-      <div class="sl"><label>Up / down</label><input type="range" id="yBack" min="-50" max="50" value="0"></div>
+      <div class="sl"><label data-i18n="zoom"></label><input type="range" id="zoomBack" min="50" max="200" value="100"></div>
+      <div class="sl"><label data-i18n="lr"></label><input type="range" id="xBack" min="-50" max="50" value="0"></div>
+      <div class="sl"><label data-i18n="ud"></label><input type="range" id="yBack" min="-50" max="50" value="0"></div>
     </div>
-    <div class="chk"><input type="checkbox" id="oneSided"><span>My ID has no back side</span></div>
+
+    <div class="chk"><input type="checkbox" id="oneSided"><span data-i18n="oneSided"></span></div>
+    <button type="button" class="ghost" id="sampleBtn" data-i18n="sample"></button>
   </section>
 
   <section class="step">
-    <h2><span class="num">2</span>Card size</h2>
+    <h2><span class="num">2</span><span data-i18n="s2"></span></h2>
     <select id="cardSize">
-      <option value="85.6,53.98" selected>Standard ID card (CR80) 85.6 × 54 mm</option>
-      <option value="90,60">Slightly larger, 90 × 60 mm</option>
-      <option value="custom">Custom…</option>
+      <option value="85.6,53.98" data-land="1" data-i18n="sz_cr80" selected></option>
+      <option value="90,60" data-land="1" data-i18n="sz_90"></option>
+      <option value="25.4,25.4" data-land="1" data-i18n="sz_1x1"></option>
+      <option value="50.8,50.8" data-land="1" data-i18n="sz_2x2"></option>
+      <option value="35,45" data-land="0" data-i18n="sz_pp"></option>
+      <option value="125,88" data-land="1" data-i18n="sz_ppage"></option>
+      <option value="custom" data-i18n="sz_custom"></option>
     </select>
-    <p class="hint">CR80 fits PhilSys, UMID, driver's license, PRC and most plastic IDs.</p>
+    <p class="hint" data-i18n="hintCr80"></p>
     <div class="row" id="customRow" style="display:none">
-      <div><label>Width (mm)</label><input type="number" id="cw" value="85.6" step="0.1"></div>
-      <div><label>Height (mm)</label><input type="number" id="ch" value="54" step="0.1"></div>
+      <div><label data-i18n="w"></label><input type="number" id="cw" value="85.6" step="0.1" min="10" max="190"></div>
+      <div><label data-i18n="h"></label><input type="number" id="ch" value="54" step="0.1" min="10" max="190"></div>
     </div>
-    <div class="chk"><input type="checkbox" id="landscape" checked><span>Card is landscape</span></div>
+    <div class="chk"><input type="checkbox" id="landscape" checked><span data-i18n="landscape"></span></div>
   </section>
 
   <section class="step">
-    <h2><span class="num">3</span>Paper &amp; layout</h2>
-    <label>Paper size</label>
+    <h2><span class="num">3</span><span data-i18n="s3"></span></h2>
+    <label data-i18n="paperSize"></label>
     <select id="paper">
-      <option value="210,297">A4 (210 × 297 mm)</option>
-      <option value="215.9,279.4">Letter / Short bond (8.5 × 11 in)</option>
-      <option value="215.9,330.2" selected>Long bond (8.5 × 13 in)</option>
+      <option value="210,297" data-i18n="paperA4"></option>
+      <option value="215.9,279.4" data-i18n="paperLetter"></option>
+      <option value="215.9,330.2" data-i18n="paperLong" selected></option>
     </select>
     <div class="row">
-      <div><label>Sets (front + back)</label><input type="number" id="sets" min="1" max="12" value="1"></div>
-      <div><label>Gap (mm)</label><input type="number" id="gap" min="4" max="150" value="8"></div>
+      <div><label data-i18n="sets"></label><input type="number" id="sets" min="1" max="60" value="1"></div>
+      <div><label data-i18n="gap"></label><input type="number" id="gap" min="4" max="150" value="8"></div>
     </div>
     <div class="row">
-      <div><label>Arrangement</label>
-        <select id="arrange"><option value="side">Side by side</option><option value="stack">Front above back</option></select></div>
-      <div><label>Position</label>
-        <select id="pos"><option value="tl">Top-left</option><option value="tc" selected>Top-center</option><option value="c">Center</option></select></div>
+      <div><label data-i18n="arrangement"></label>
+        <select id="arrange"><option value="side" data-i18n="side"></option><option value="stack" data-i18n="stack"></option></select></div>
+      <div><label data-i18n="position"></label>
+        <select id="pos"><option value="tl" data-i18n="tl"></option><option value="tc" data-i18n="tc" selected></option><option value="c" data-i18n="c"></option></select></div>
     </div>
-    <div class="chk" id="spreadRow" style="display:none"><input type="checkbox" id="spread" checked><span>Spread cards evenly down the page</span></div>
-    <div class="chk"><input type="checkbox" id="cut" checked><span>Show cut guides</span></div>
+    <div class="chk" id="spreadRow" style="display:none"><input type="checkbox" id="spread" checked><span data-i18n="spread"></span></div>
+    <div class="chk"><input type="checkbox" id="cut" checked><span data-i18n="cut"></span></div>
   </section>
 
   <section class="step">
-    <h2><span class="num">4</span>Clarity</h2>
-    <div class="sl"><label>Contrast <em id="cv">100</em>%</label><input type="range" id="contrast" min="80" max="160" value="100"></div>
-    <div class="sl"><label>Brightness <em id="bv">100</em>%</label><input type="range" id="bright" min="70" max="140" value="100"></div>
-    <div class="chk"><input type="checkbox" id="gray"><span>Black &amp; white print</span></div>
+    <h2><span class="num">4</span><span data-i18n="s4"></span></h2>
+    <div class="sl"><label><span data-i18n="contrast"></span> <em id="cv">100</em>%</label><input type="range" id="contrast" min="80" max="160" value="100"></div>
+    <div class="sl"><label><span data-i18n="bright"></span> <em id="bv">100</em>%</label><input type="range" id="bright" min="70" max="140" value="100"></div>
+    <div class="chk"><input type="checkbox" id="gray"><span data-i18n="gray"></span></div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">5</span><span data-i18n="s5"></span></h2>
+    <label data-i18n="wmText"></label>
+    <input type="text" id="wmText" maxlength="60" data-i18n-ph="wmPh">
+    <div class="chk"><input type="checkbox" id="wmDate"><span data-i18n="wmDate"></span></div>
+    <label data-i18n="wmMode"></label>
+    <select id="wmMode">
+      <option value="off" data-i18n="wm_off"></option>
+      <option value="below" data-i18n="wm_below"></option>
+      <option value="across" data-i18n="wm_across"></option>
+      <option value="both" data-i18n="wm_both"></option>
+    </select>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">6</span><span data-i18n="s6"></span></h2>
+    <div class="chk"><input type="checkbox" id="calib"><span data-i18n="calib"></span></div>
+    <p class="hint" data-i18n="calibHint"></p>
   </section>
 
   <div class="warn" id="warn"></div>
-  <button class="primary" id="printBtn">🖨&nbsp; Print</button>
+  <div class="actions">
+    <button class="primary" id="printBtn" data-i18n="print"></button>
+    <button class="primary alt" id="pdfBtn" data-i18n="pdf"></button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
 
   <details class="tipsbox">
-    <summary>Before you print &amp; laminate</summary>
+    <summary data-i18n="tipsTitle"></summary>
     <ul class="tips">
-      <li>Scan at 300 DPI or higher, or photograph flat in bright light with no glare. All four corners should be visible.</li>
-      <li>In the print dialog choose <b>Scale: 100% / Actual size</b> and turn off "Fit to page".</li>
-      <li>Use plain white paper. Laminate the sheet, then cut leaving 2–3 mm of sealed plastic around each card so it doesn't peel.</li>
-      <li>For a "photocopy of ID" submission, you can write the purpose and date near the edge, never over the ID details.</li>
+      <li data-i18n="tip1"></li>
+      <li data-i18n-html="tip2"></li>
+      <li data-i18n="tip3"></li>
+      <li data-i18n="tip4"></li>
     </ul>
   </details>
-  <p class="note">A printed or laminated copy is a photocopy, not the ID itself. Agencies and banks often require the original card, so check what the receiver accepts. Only use this for your own ID.</p>
+  <p class="note" data-i18n="note"></p>
+  <button type="button" class="linkbtn" id="resetSettings" data-i18n="resetSettings"></button>
 </aside>
 
 <main>
   <div class="pv">
-  <div class="pvbar no-print"><span>Live preview</span><span class="pill">Actual size when printed</span></div>
-  <div id="stage"><div class="sheet" id="sheet"><div class="grid" id="grid"></div></div></div>
+    <div class="pvbar no-print"><span data-i18n="pvLive"></span><span class="pill" data-i18n="pvActual"></span></div>
+    <div id="stage">
+      <div class="sheet" id="sheet">
+        <div class="grid" id="grid"></div>
+        <div id="calibSheet" style="display:none"></div>
+        <div class="wmline" id="wmline"></div>
+      </div>
+    </div>
   </div>
 </main>
 </div>
 
-<script src="app.js"></script>
+<nav class="mobnav no-print" aria-label="Views">
+  <button type="button" class="mn on" id="mnSettings" data-view="settings"><span class="ic">⚙</span><span data-i18n="mob_settings"></span></button>
+  <button type="button" class="mn" id="mnPreview" data-view="preview"><span class="ic">👁</span><span data-i18n="mob_preview"></span></button>
+  <button type="button" class="mn" id="mnPrint"><span class="ic">🖨</span><span data-i18n="mob_print"></span></button>
+  <button type="button" class="mn" id="mnPdf"><span class="ic">⬇</span><span data-i18n="mob_pdf"></span></button>
+</nav>
+
+<dialog id="editor">
+  <div class="ed-head">
+    <h3 data-i18n="ed_title"></h3>
+    <div class="tabs">
+      <button type="button" class="tab on" id="tabCrop" data-i18n="ed_tab_crop"></button>
+      <button type="button" class="tab" id="tabRed" data-i18n="ed_tab_redact"></button>
+    </div>
+  </div>
+  <p class="ed-hint" id="edHint"></p>
+  <div class="ed-tools" id="toolsCrop">
+    <button type="button" id="edAuto" data-i18n="ed_auto"></button>
+    <button type="button" id="edResetPts" data-i18n="ed_resetpts"></button>
+    <button type="button" id="edOrig" data-i18n="ed_orig"></button>
+  </div>
+  <div class="ed-tools" id="toolsRed" hidden>
+    <button type="button" id="edUndo" data-i18n="ed_undo"></button>
+    <button type="button" id="edClear" data-i18n="ed_clear"></button>
+  </div>
+  <div class="ed-stage"><canvas id="edCanvas"></canvas></div>
+  <div class="ed-msg" id="edMsg"></div>
+  <div class="ed-foot">
+    <button type="button" id="edCancel" data-i18n="ed_cancel"></button>
+    <button type="button" id="edSave" class="primary solo" data-i18n="ed_save"></button>
+  </div>
+</dialog>
+
+<script src="js/i18n.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
